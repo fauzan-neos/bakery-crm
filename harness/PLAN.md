@@ -64,7 +64,53 @@ CREATE TABLE IF NOT EXISTS revenue (
 
 ---
 
-## 2. Namespace i18n (`dictionaries/id.json` & `dictionaries/en.json`)
+## 2. Struktur Folder, Global Component, Layout, Modul UI & Refactoring
+
+### Fungsi Tiap Folder
+
+| Folder | Fungsi | Aturan Isi |
+| :--- | :--- | :--- |
+| `harness/` | Panduan & plan sementara tim/AI | Dihapus di task `FINAL` |
+| `dictionaries/` | Kamus teks multi-bahasa | Hanya `id.json` dan `en.json` (key harus identik) |
+| `public/logo/` | Aset logo brand Bakery CRM | File gambar statis (`svg`, `png`, `webp`) |
+| `public/placeholders/` | Gambar fallback jika foto kosong | Dipakai saat `image_url` null/kosong |
+| `scripts/` | Script CLI satu kali jalan | Hanya `seed.ts` untuk inisialisasi DB |
+| `app/api/auth/[...nextauth]/` | Endpoint handler NextAuth | Hanya `route.ts` |
+| `app/login/` | Halaman login publik | `page.tsx` form login |
+| `app/lib/` | Kontrak & logika backend | `definitions.ts` (semua TypeScript types) |
+| `app/lib/data/` | Query baca database (`SELECT`) | 1 file per modul (`dashboard.ts`, `customers.ts`, `products.ts`, `invoices.ts`) |
+| `app/lib/actions/` | Server Actions (`INSERT`/`UPDATE`/`DELETE`) | `'use server'`, 1 file per modul (`auth.ts`, `customers.ts`, `products.ts`, `invoices.ts`) |
+| `app/lib/utils/` | Fungsi murni & helper | Tanpa UI/JSX (`format.ts`, `i18n.ts`, `upload.ts`) |
+| `app/ui/shared/` | **Global components** | Dipakai **>= 2 modul**, tanpa teks hardcode |
+| `app/ui/<modul>/` | Komponen UI khusus 1 modul | Tabel, grid, form untuk `dashboard`, `customers`, `products`, `invoices` |
+| `app/dashboard/` | Route utama setelah login | `layout.tsx`, `page.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx` |
+| `app/dashboard/<modul>/` | Halaman CRUD per modul | `page.tsx` (list), `create/page.tsx`, `[id]/edit/page.tsx` |
+
+### Global Component (`app/ui/shared/`)
+- **Lokasi**: Semua komponen reusable ditaruh di `app/ui/shared/` (bukan membuat folder `/components` baru).
+- **Syarat masuk `shared/`**: Dipakai minimal di 2 modul (contoh: `button.tsx`, `search.tsx`, `pagination.tsx`, `breadcrumbs.tsx`, `image-upload.tsx`, `status-badge.tsx`, `field-error.tsx`, `lang-switcher.tsx`, `skeletons.tsx`).
+- **Larangan**: Tidak boleh hardcode teks Indonesia/Inggris; semua label wajib dikirim lewat `props` dari page/parent.
+
+### Pemakaian `layout.tsx`
+- **`app/layout.tsx` (Root Layout)**: Hanya untuk `<html>`, `<body>`, font, `globals.css`, dan metadata global. Jangan taruh sidebar atau query DB di sini.
+- **`app/dashboard/layout.tsx` (Dashboard Shell)**: Memasang sidebar (`sidenav.tsx`), `LangSwitcher`, dan tombol logout. Otomatis membungkus `/dashboard` dan seluruh sub-route (`/dashboard/customers`, `/dashboard/products`, `/dashboard/invoices`). Halaman di dalamnya tidak boleh merender sidebar lagi.
+- **Sub-route modul**: Tidak perlu membuat `layout.tsx` baru di dalam `customers/`, `products/`, atau `invoices/` kecuali ada sub-navigasi khusus.
+
+### Pembuatan Modul UI (`app/ui/<modul>/` + `app/dashboard/<modul>/`)
+Setiap modul mengikuti pola 4 lapis yang sama:
+1. **Data** (`app/lib/data/<modul>.ts`): query `SELECT` terparameterisasi (`fetchFiltered*`, `fetch*Pages`, `fetch*ById`).
+2. **Action** (`app/lib/actions/<modul>.ts`): mutasi `create*`, `update*`, `delete*` + validasi Zod `safeParse` + `revalidatePath` + `redirect`.
+3. **UI Modul** (`app/ui/<modul>/`): komponen tabel/grid dan form (`*form.tsx` sebagai Client Component memakai `useActionState`, pakai komponen global dari `app/ui/shared/`).
+4. **Route Page** (`app/dashboard/<modul>/`): `page.tsx` tetap tipis (Server Component dengan `export const dynamic = 'force-dynamic'`), tugasnya hanya `await searchParams`/`params`, fetch data + `getDictionary()`, lalu oper ke komponen di `app/ui/<modul>/`.
+
+### Aturan Refactoring
+- **Kapan refactor**: Saat kode di modul sendiri mulai duplikat (>= 2 tempat) atau terlalu panjang (> ~150 baris per komponen).
+- **Arah ekstrak**: UI yang dipakai lintas modul pindahkan ke `app/ui/shared/`; fungsi murni lintas modul pindahkan ke `app/lib/utils/`.
+- **Batas kepemilikan**: Hanya boleh refactor file milik sendiri. Dilarang mengubah atau "merapikan" kode milik orang lain yang sudah memenuhi kriteria task.
+
+---
+
+## 3. Namespace i18n (`dictionaries/id.json` & `dictionaries/en.json`)
 
 Semua anggota boleh mengedit `id.json` dan `en.json` **hanya pada namespace miliknya**:
 
@@ -77,7 +123,7 @@ Semua anggota boleh mengedit `id.json` dan `en.json` **hanya pada namespace mili
 
 ---
 
-## 3. Fase 0 — Fondasi & Kontrak Bersama (Merge ke `main` dulu)
+## 4. Fase 0 — Fondasi & Kontrak Bersama (Merge ke `main` dulu)
 
 Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja paralel di Fase 1.
 
@@ -126,7 +172,7 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 
 ---
 
-## 4. Fase 1 — Pengembangan Paralel per Orang
+## 5. Fase 1 — Pengembangan Paralel per Orang
 
 ### Orang 1 (`O1`) — Auth, Layout & Landing (`feat/o1-core`)
 
@@ -230,7 +276,7 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 
 ---
 
-## 5. Fase 2 — Integrasi, Uji Error & `FINAL`
+## 6. Fase 2 — Integrasi, Uji Error & `FINAL`
 
 ### `ALL-01` — Integrasi & Verifikasi Menyeluruh
 - **Pemilik**: Semua (`O1`–`O4`) | **Dependensi**: Semua task Fase 0 & Fase 1
