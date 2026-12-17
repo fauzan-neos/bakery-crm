@@ -1,0 +1,253 @@
+# PLAN — Implementation Plan Bakery CRM
+
+Dokumen ini berisi skema database, pembagian tugas per orang (`O1`–`O4`), urutan fase, dan kriteria **"Selesai jika"** untuk diaudit oleh AI agent atau anggota tim sebelum menulis kode.
+
+> Jika tim hanya **3 orang**: gabungkan seluruh task `O1` dan `O2` ke **Orang 1**, lalu `O3` = Orang 2, `O4` = Orang 3.
+
+---
+
+## 1. Skema Database (Neon PostgreSQL)
+
+Semua nominal uang disimpan sebagai `INT` dalam **rupiah** (tanpa desimal).
+
+```sql
+-- 1. users
+CREATE TABLE IF NOT EXISTS users (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password TEXT NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'staff' -- 'admin' | 'staff'
+);
+
+-- 2. customers
+CREATE TABLE IF NOT EXISTS customers (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(50),
+  segment VARCHAR(20) NOT NULL DEFAULT 'retail', -- 'retail' | 'reseller' | 'b2b'
+  notes TEXT,
+  image_url TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 3. products
+CREATE TABLE IF NOT EXISTS products (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  category VARCHAR(50) NOT NULL, -- 'bread' | 'cake' | 'pastry' | 'custom'
+  price INT NOT NULL,
+  is_available BOOLEAN NOT NULL DEFAULT TRUE,
+  image_url TEXT,
+  description TEXT
+);
+
+-- 4. invoices
+CREATE TABLE IF NOT EXISTS invoices (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  customer_id UUID NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+  product_id UUID REFERENCES products(id) ON DELETE SET NULL,
+  amount INT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'pending', -- 'pending' | 'paid'
+  date DATE NOT NULL DEFAULT CURRENT_DATE,
+  notes TEXT,
+  proof_image_url TEXT
+);
+
+-- 5. revenue
+CREATE TABLE IF NOT EXISTS revenue (
+  month VARCHAR(4) NOT NULL UNIQUE,
+  revenue INT NOT NULL
+);
+```
+
+---
+
+## 2. Namespace i18n (`dictionaries/id.json` & `dictionaries/en.json`)
+
+Semua anggota boleh mengedit `id.json` dan `en.json` **hanya pada namespace miliknya**:
+
+| Pemilik | Namespace |
+| :--- | :--- |
+| `O1` | `nav`, `common`, `auth`, `validation` |
+| `O2` | `dashboard`, `errors` |
+| `O3` | `customers`, `products` |
+| `O4` | `invoices` |
+
+---
+
+## 3. Fase 0 — Fondasi & Kontrak Bersama (Merge ke `main` dulu)
+
+Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja paralel di Fase 1.
+
+### `O1-01` — Setup Project & Dependencies
+- **Pemilik**: `O1` | **Dependensi**: -
+- **File**: `package.json`, `tsconfig.json`, `next.config.ts`, `app/globals.css`, `.env.example`
+- **Selesai jika**:
+  - `package.json` terpasang dependency final sesuai `RULES.md` (`next`, `react`, `react-dom`, `@vercel/postgres`, `next-auth@beta`, `bcrypt`, `zod`, `use-debounce`, `@vercel/blob`, `clsx`, `@heroicons/react`, `@tailwindcss/forms`).
+  - `next.config.ts` mengizinkan domain gambar remote (`images.remotePatterns` untuk Vercel Blob / placeholder).
+  - `npm run build` berjalan tanpa error konfigurasi.
+
+### `O1-02` — TypeScript Definitions (Kontrak Bersama)
+- **Pemilik**: `O1` | **Dependensi**: `O1-01`
+- **File**: `app/lib/definitions.ts`
+- **Selesai jika**:
+  - Mengekspor type: `User`, `Customer`, `CustomerForm`, `Product`, `ProductForm`, `Invoice`, `InvoicesTable`, `InvoiceForm`, `Revenue`, `ActionState` (`{ errors?: Record<string, string[]>; message?: string | null }`), dan `Locale` (`'id' | 'en'`).
+
+### `O1-03` — Database Seed
+- **Pemilik**: `O1` | **Dependensi**: `O1-01`, `O1-02`
+- **File**: `scripts/seed.ts` (hapus `scripts/seed.example.ts`)
+- **Selesai jika**:
+  - Membuat 5 tabel (`users`, `customers`, `products`, `invoices`, `revenue`) dan mengisi data awal secara idempotent (`ON CONFLICT DO NOTHING`).
+  - Password user di-hash menggunakan `bcrypt`.
+
+### `O1-04` — Sistem Multi-Language (ID/EN)
+- **Pemilik**: `O1` | **Dependensi**: `O1-02`
+- **File**: `app/lib/utils/i18n.ts`, `dictionaries/id.json`, `dictionaries/en.json`, `app/ui/shared/lang-switcher.tsx` (hapus `dictionaries/id.example.json`)
+- **Selesai jika**:
+  - `getLocale()` membaca cookie `locale` (default `'id'`).
+  - `getDictionary(locale?)` mengembalikan isi `id.json` atau `en.json` dengan key yang identik.
+  - `LangSwitcher` mengubah cookie `locale` lalu `router.refresh()`.
+
+### `O1-05` — Utilitas Format & Upload Shared
+- **Pemilik**: `O1` (format) & `O3` (upload) | **Dependensi**: `O1-01`
+- **File**: `app/lib/utils/format.ts` (hapus `format.example.ts`), `app/lib/utils/upload.ts`
+- **Selesai jika**:
+  - `format.ts` mengekspor `formatCurrency`, `formatDateToLocal`, `generatePagination`.
+  - `upload.ts` mengekspor helper upload ke Vercel Blob dengan validasi MIME (`image/jpeg`, `image/png`, `image/webp`) dan ukuran maksimal `2MB`.
+
+### `O1-06` — Komponen Shared Dasar
+- **Pemilik**: `O1` (`button`, `status-badge`, `field-error`), `O3` (`image-upload`), `O4` (`search`, `pagination`, `breadcrumbs`, `skeletons`)
+- **Dependensi**: `O1-02`
+- **File**: `app/ui/shared/{button,status-badge,field-error,image-upload,search,pagination,breadcrumbs,skeletons}.tsx` (hapus `example-component.tsx` setelah dipakai)
+- **Selesai jika**:
+  - Semua komponen ada di `app/ui/shared/`, tidak mengandung teks hardcode (terima label via props), dan `npm run build` lolos.
+
+---
+
+## 4. Fase 1 — Pengembangan Paralel per Orang
+
+### Orang 1 (`O1`) — Auth, Layout & Landing (`feat/o1-core`)
+
+#### `O1-07` — NextAuth v5 & Proteksi Route
+- **Dependensi**: `O1-02`, `O1-03`
+- **File**: `auth.config.ts`, `auth.ts`, `proxy.ts`, `app/api/auth/[...nextauth]/route.ts`, `app/lib/actions/auth.ts` (hapus `route.example.ts`)
+- **Selesai jika**:
+  - Login menggunakan `Credentials` memverifikasi email + password `bcrypt` dari tabel `users`.
+  - `proxy.ts` melindungi semua route `/dashboard/*` dan mengarahkan user yang belum login ke `/login`.
+  - `authenticate` dan `handleSignOut` diekspor dari `app/lib/actions/auth.ts`.
+
+#### `O1-08` — Root Layout, Landing Page & Login Page
+- **Dependensi**: `O1-04`, `O1-07`
+- **File**: `app/layout.tsx`, `app/page.tsx`, `app/login/page.tsx` (hapus `page.example.tsx`)
+- **Selesai jika**:
+  - `app/page.tsx` menampilkan landing page Bakery CRM + tombol menuju `/login` atau `/dashboard`.
+  - `app/login/page.tsx` memakai `useActionState(authenticate, undefined)` dan menampilkan pesan error kredensial tanpa crash.
+
+#### `O1-09` — Dashboard Shell (Layout & Navigasi)
+- **Dependensi**: `O1-04`, `O1-07`
+- **File**: `app/dashboard/layout.tsx`, `app/ui/dashboard/sidenav.tsx`, `app/ui/dashboard/nav-links.tsx`
+- **Selesai jika**:
+  - Sidebar menampilkan link: Dashboard, Invoices, Customers, Products, `LangSwitcher`, dan tombol Logout (`handleSignOut`).
+  - Semua label navigasi berasal dari dictionary (`ID`/`EN`).
+
+---
+
+### Orang 2 (`O2`) — Dashboard Analytics & Global Error Handling (`feat/o2-dashboard`)
+
+#### `O2-01` — Data Query Dashboard
+- **Dependensi**: `O1-02`, `O1-03`
+- **File**: `app/lib/data/dashboard.ts`
+- **Selesai jika**:
+  - Mengekspor `fetchCardData()` (total omzet `paid`, total `pending`, jumlah invoice, jumlah customer), `fetchRevenue()` (12 bulan), dan `fetchLatestInvoices()` (5 transaksi terbaru).
+  - Semua query dibungkus `try/catch` dan melempar `Error` yang jelas.
+
+#### `O2-02` — UI Dashboard & Halaman Utama
+- **Dependensi**: `O2-01`, `O1-06`, `O1-09`
+- **File**: `app/ui/dashboard/{cards,revenue-chart,latest-invoices}.tsx`, `app/dashboard/page.tsx` (hapus `kpi-card.example.tsx` & `dashboard/page.example.tsx`)
+- **Selesai jika**:
+  - `app/dashboard/page.tsx` memanggil fetch secara paralel / `Suspense` dengan fallback skeleton.
+  - Menampilkan 4 KPI Card, grafik 12 bulan, dan 5 invoice terbaru dengan format Rupiah dan teks dari dictionary.
+
+#### `O2-03` — Global Loading, Error & Not Found
+- **Dependensi**: `O1-04`, `O1-06`
+- **File**: `app/not-found.tsx`, `app/dashboard/loading.tsx`, `app/dashboard/error.tsx`, `app/dashboard/not-found.tsx`
+- **Selesai jika**:
+  - `error.tsx` adalah Client Component dengan tombol `reset()` (coba lagi).
+  - `not-found.tsx` menampilkan halaman 404 yang rapi dengan link kembali ke `/dashboard`.
+
+---
+
+### Orang 3 (`O3`) — CRM Customers & Katalog Products (`feat/o3-crm`)
+
+#### `O3-01` — Data & Actions Customers
+- **Dependensi**: `O1-02`, `O1-05`
+- **File**: `app/lib/data/customers.ts`, `app/lib/actions/customers.ts`
+- **Selesai jika**:
+  - `data/customers.ts` mengekspor `fetchFilteredCustomers`, `fetchCustomersPages`, `fetchCustomerById`, `fetchCustomerOptions`.
+  - `actions/customers.ts` mengekspor `createCustomer`, `updateCustomer`, `deleteCustomer` dengan validasi Zod `safeParse`, upload avatar opsional via `upload.ts`, `revalidatePath`, dan `redirect`.
+
+#### `O3-02` — Halaman & UI Customers
+- **Dependensi**: `O3-01`, `O1-06`
+- **File**: `app/ui/customers/{customers-table,customer-form}.tsx`, `app/dashboard/customers/{page,create/page,[id]/edit/page}.tsx` (hapus `*.example.*` di folder terkait)
+- **Selesai jika**:
+  - List customers mendukung search (`?query=`) + pagination (`?page=`), menampilkan segmen (`retail`/`reseller`/`b2b`), kontak, catatan CRM, dan avatar.
+  - Form create & edit menampilkan error per field; halaman edit memanggil `notFound()` jika customer tidak ditemukan.
+
+#### `O3-03` — Data & Actions Products
+- **Dependensi**: `O1-02`, `O1-05`
+- **File**: `app/lib/data/products.ts`, `app/lib/actions/products.ts`
+- **Selesai jika**:
+  - `data/products.ts` mengekspor `fetchFilteredProducts`, `fetchProductsPages`, `fetchProductById`, `fetchProductOptions`.
+  - `actions/products.ts` mengekspor `createProduct`, `updateProduct`, `deleteProduct` dengan validasi Zod `safeParse` dan upload foto produk via `upload.ts`.
+
+#### `O3-04` — Halaman & UI Products
+- **Dependensi**: `O3-03`, `O1-06`
+- **File**: `app/ui/products/{products-grid,product-form}.tsx`, `app/dashboard/products/{page,create/page,[id]/edit/page}.tsx` (hapus `*.example.*` di folder terkait)
+- **Selesai jika**:
+  - List products menampilkan kartu produk (foto, kategori, harga Rupiah, status tersedia), mendukung search, filter kategori, dan pagination.
+  - Form create & edit mendukung preview + upload foto; halaman edit memanggil `notFound()` jika produk tidak ada.
+
+---
+
+### Orang 4 (`O4`) — Orders & Invoices (`feat/o4-invoices`)
+
+#### `O4-01` — Data & Actions Invoices
+- **Dependensi**: `O1-02`, `O1-05`
+- **File**: `app/lib/data/invoices.ts`, `app/lib/actions/invoices.ts` (hapus `module-data.example.ts` & `module-action.example.ts` jika tidak ada modul lain yang butuh)
+- **Selesai jika**:
+  - `data/invoices.ts` mengekspor `fetchFilteredInvoices(query, status, currentPage)`, `fetchInvoicesPages(query, status)`, `fetchInvoiceById(id)`.
+  - `actions/invoices.ts` mengekspor `createInvoice`, `updateInvoice`, `deleteInvoice` dengan validasi Zod `safeParse` (`amount > 0`, `status` valid) + upload `proof_image_url` opsional via `upload.ts`.
+
+#### `O4-02` — Halaman & UI Invoices
+- **Dependensi**: `O4-01`, `O3-01` (`fetchCustomerOptions`), `O3-03` (`fetchProductOptions`), `O1-06`
+- **File**: `app/ui/invoices/{invoices-table,invoice-form}.tsx`, `app/dashboard/invoices/{page,create/page,[id]/edit/page}.tsx` (hapus `*.example.*` di folder terkait)
+- **Selesai jika**:
+  - List invoices mendukung search, filter status (`all`/`pending`/`paid`), pagination, badge status, serta tombol edit & delete.
+  - Form create & edit memilih customer + product (opsional), mengisi nominal, status, catatan custom cake, dan upload foto referensi/bukti bayar; menampilkan error per field.
+  - Halaman edit memanggil `notFound()` jika invoice tidak ada.
+
+---
+
+## 5. Fase 2 — Integrasi, Uji Error & `FINAL`
+
+### `ALL-01` — Integrasi & Verifikasi Menyeluruh
+- **Pemilik**: Semua (`O1`–`O4`) | **Dependensi**: Semua task Fase 0 & Fase 1
+- **Selesai jika**:
+  - Semua branch sudah di-merge ke `main`.
+  - Tidak ada file `*.example.*` yang tersisa di `app/`, `dictionaries/`, `scripts/`.
+  - `id.json` dan `en.json` lengkap dan memiliki key yang sama persis.
+  - Uji manual lulus:
+    1. Login salah password tampil pesan error (tidak crash).
+    2. Akses `/dashboard/invoices/id-ngawur/edit` (dan customers/products) tampil halaman `not-found.tsx`.
+    3. Submit form kosong tampil error per field.
+    4. Upload file non-gambar atau > 2MB ditolak dengan pesan jelas.
+    5. Toggle `ID | EN` mengubah bahasa di seluruh halaman.
+  - `npm run build` dan `npm run lint` lolos tanpa error.
+
+### `FINAL` — Hapus Folder Harness
+- **Pemilik**: Lead / `O1` | **Dependensi**: `ALL-01`
+- **Selesai jika**:
+  - Seluruh proyek sudah selesai, terverifikasi build & deploy.
+  - Folder `harness/` dihapus dari repository.

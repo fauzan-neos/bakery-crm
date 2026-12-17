@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "invoices": "Pesanan & Invoice",
+    "customers": "Pelanggan",
+    "products": "Produk Bakery",
+    "logout": "Keluar"
+  },
+  "common": {
+    "search": "Cari...",
+    "create": "Tambah",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "loading": "Memproses..."
+  },
+  "validation": {
+    "required": "Field ini wajib diisi.",
+    "invalidImageType": "Format gambar harus JPG, PNG, atau WebP.",
+    "imageTooLarge": "Ukuran gambar maksimal 2MB."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "collected": "Omzet Lunas",
+    "pending": "Tagihan Pending",
+    "totalInvoices": "Total Order",
+    "totalCustomers": "Total Pelanggan"
+  }
+}
