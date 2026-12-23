@@ -136,6 +136,7 @@ Simpel dulu:
 - Commit kecil dengan format: `feat(o3): crud customers`, `fix(o4): validasi amount`.
 - Sebelum push: `npm run build` harus lolos.
 - Jangan commit `.env`, `.env.local`, atau kredensial apa pun.
+- jangan merge ke branch dev atau main, push branch sendiri dan lakukan merge request
 
 ## 7. Yang Dilarang
 
