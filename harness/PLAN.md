@@ -127,7 +127,19 @@ Setiap modul mengikuti pola 4 lapis yang sama:
 
 ---
 
-## 3. Namespace i18n (`dictionaries/id.json` & `dictionaries/en.json`)
+## 3. Kontrak Route Handler (`app/api/`)
+
+> Baca data halaman (`SELECT`) wajib langsung dari `app/lib/data/` di Server Component, dan mutasi wajib lewat Server Actions (`app/lib/actions/`). Hanya 3 endpoint custom di bawah ini (selain NextAuth) yang dibuat di `app/api/`:
+
+| Method & Endpoint | Pemilik | Input | Output |
+| :--- | :--- | :--- | :--- |
+| `GET /api/regions` | `O3` | `?level=province` atau `?parent=<code>` | `{ code: string; name: string }[]` |
+| `GET /api/export/[modul]` | `O3` (`customers`), `O4` (`invoices`) | `?format=csv\|xls\|xlsx` atau `?template=1` | File download (`Content-Disposition: attachment`) |
+| `POST /api/import/[modul]` | `O3` (`customers`), `O4` (`invoices`) | `multipart/form-data` (field `file`: `.csv`/`.xls`/`.xlsx`) | `{ inserted: number; failed: number; errors?: { row: number; message: string }[]; message?: string }` |
+
+---
+
+## 4. Namespace i18n (`dictionaries/id.json` & `dictionaries/en.json`)
 
 Semua anggota boleh mengedit `id.json` dan `en.json` **hanya pada namespace miliknya**:
 
@@ -140,7 +152,7 @@ Semua anggota boleh mengedit `id.json` dan `en.json` **hanya pada namespace mili
 
 ---
 
-## 4. Fase 0 — Fondasi & Kontrak Bersama (Merge ke `main` dulu)
+## 5. Fase 0 — Fondasi & Kontrak Bersama (Merge ke `main` dulu)
 
 Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja paralel di Fase 1.
 
@@ -189,7 +201,7 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 
 ---
 
-## 5. Fase 1 — Pengembangan Paralel per Orang
+## 6. Fase 1 — Pengembangan Paralel per Orang
 
 ### Orang 1 (`O1`) — Auth, Layout & Landing (`feat/o1-core`)
 
@@ -296,7 +308,7 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 
 ---
 
-## 6. Fase 2 — Integrasi, Uji Error & `FINAL`
+## 7. Fase 2 — Integrasi, Uji Error & `FINAL`
 
 ### `ALL-01` — Integrasi & Verifikasi Menyeluruh
 - **Pemilik**: Semua (`O1`–`O4`) | **Dependensi**: Semua task Fase 0 & Fase 1
@@ -310,6 +322,9 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
     3. Submit form kosong tampil error per field.
     4. Upload file non-gambar atau > 2MB ditolak dengan pesan jelas.
     5. Toggle `ID | EN` mengubah bahasa di seluruh halaman.
+    6. Upload gambar valid (> 500KB) otomatis ter-resize `< 500KB` + cascading dropdown Provinsi & Kota bekerja.
+    7. Export CSV (UTF-8 BOM), XLS, dan XLSX terbuka rapi di Excel.
+    8. Import file valid masuk DB, sedangkan baris email duplikat / wilayah atau relasi customer invalid muncul di log error.
   - `npm run build` dan `npm run lint` lolos tanpa error.
 
 ### `FINAL` — Hapus Folder Harness
