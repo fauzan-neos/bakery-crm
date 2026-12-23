@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders &amp; Invoices — Bakery CRM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C25E28',
+        'on-primary': '#0E0E0E',
+        'primary-container': '#FDECE2',
+        'on-primary-container': '#7C330D',
+        'secondary': '#6B5B50',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EDE4',
+        'on-secondary-container': '#2B201A',
+        'nav-surface': '#1C1410',
+        'on-nav-surface': '#FAF6F0',
+        'on-nav-surface-variant': '#D6C8BD',
+        'nav-surface-hover': '#2B201A',
+        'background': '#FAF6F0',
+        'on-background': '#1C1410',
+        'surface': '#FAF6F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EDE4',
+        'surface-container': '#E7DFD5',
+        'surface-container-high': '#D6C8BD',
+        'on-surface': '#1C1410',
+        'on-surface-variant': '#6B5B50',
+        'outline': '#8C7B70',
+        'outline-variant': '#E7DFD5',
+        'success': '#2F6F4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F1E8',
+        'on-success-container': '#1E4D35',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'segment-retail-container': '#F1EDE8',
+        'on-segment-retail-container': '#4A3F37',
+        'segment-reseller-container': '#E8EAF6',
+        'on-segment-reseller-container': '#283593',
+        'segment-b2b-container': '#FCE8E6',
+        'on-segment-b2b-container': '#8C2D19',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-nav-surface/50 z-30 lg:hidden" hidden></div>
+
+    <!-- Deep Espresso Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[240px] min-h-[1024px] bg-nav-surface text-on-nav-surface flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="../dashboard/DashboardOverview.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bakery_dining</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-nav-surface leading-tight" data-design-text-token="title-md">Bakery CRM</span>
+              <span class="font-body text-body-sm text-on-nav-surface-variant" data-design-text-token="body-sm">Roti Artisan</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-on-nav-surface-variant hover:bg-nav-surface-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/DashboardOverview.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-on-nav-surface-variant hover:text-on-nav-surface hover:bg-nav-surface-hover font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-i18n="nav_overview" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../orders/OrdersInvoices.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg bg-nav-surface-hover text-on-nav-surface border-l-2 border-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-i18n="nav_orders" data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="../customers/CustomersCRM.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-on-nav-surface-variant hover:text-on-nav-surface hover:bg-nav-surface-hover font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-i18n="nav_customers" data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../products/ProductsCatalog.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-on-nav-surface-variant hover:text-on-nav-surface hover:bg-nav-surface-hover font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-i18n="nav_products" data-design-text-token="label-lg">Products</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-nav-surface-hover">
+        <div class="flex items-center justify-between px-2 py-1">
+          <span class="font-body text-body-sm text-on-nav-surface-variant" data-i18n="label_lang" data-design-text-token="body-sm">Language</span>
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center rounded-full bg-nav-surface-hover p-0.5 border border-outline">
+            <button type="button" id="lang-id" onclick="setLang(&#39;id&#39;)" class="px-2.5 py-0.5 rounded-full font-label text-label-md text-on-nav-surface-variant transition-colors duration-state-change">ID</button>
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-2.5 py-0.5 rounded-full font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">EN</button>
+          </div>
+        </div>
+
+        <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-lg text-on-nav-surface-variant hover:text-on-nav-surface hover:bg-nav-surface-hover font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-i18n="nav_logout" data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Slim Top Bar with Staff Profile on Top Right -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSidebar(true)" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-label text-label-md text-on-surface-variant hidden sm:inline" data-design-text-token="label-md">Roti Artisan Backoffice</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="font-label text-label-md text-on-surface leading-tight" data-design-text-token="label-md">Ayu Pratama</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Operations Lead</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">AP</div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Page Heading + Create Order -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-i18n="page_title" data-design-text-token="headline-lg">Orders &amp; Invoices</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-i18n="page_subtitle" data-design-text-token="body-md">Track custom cake references, Rupiah totals, and transfer proofs</p>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openOrderModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-i18n="btn_create" data-design-text-token="label-lg">Create Order</span>
+        </button>
+      </div>
+
+      <!-- Search + Status Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-full md:max-w-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" oninput="filterOrders(this.value)" placeholder="Search customer, invoice, or cake notes..." class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <div role="tablist" aria-label="Order status tabs" class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" role="tab" aria-selected="true" onclick="selectStatus(&#39;All&#39;, this)" class="status-tab px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectStatus(&#39;Pending&#39;, this)" class="status-tab px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Pending</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectStatus(&#39;Paid&#39;, this)" class="status-tab px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Paid</button>
+        </div>
+      </div>
+
+      <!-- Compact Order Table with Miniature Cake Reference Thumbnail -->
+      <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Order &amp; Reference</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Customer</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant text-right">Amount</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Date</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Status</th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr data-status="Pending" class="order-row hover:bg-surface-container-low transition-colors">
+                <td class="px-gutter-lg py-3">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="images/image_1.png" alt="Custom Tiered Cake" class="w-10 h-10 rounded-lg object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface">Custom Tiered Cake</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant">INV-2026-0184</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-body text-body-md text-on-surface">Sari Dewi</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-segment-retail-container text-on-segment-retail-container font-label text-label-sm">Retail</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3 text-right font-label text-label-lg text-on-surface tabular-nums">Rp 1.450.000</td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface-variant tabular-nums">17 Dec 2026</td>
+                <td class="px-gutter-lg py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Pending</span>
+                </td>
+                <td class="px-gutter-lg py-3 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" onclick="openOrderModal(&#39;Sari Dewi&#39;)" aria-label="Edit INV-2026-0184" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete INV-2026-0184" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="Paid" class="order-row hover:bg-surface-container-low transition-colors">
+                <td class="px-gutter-lg py-3">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="images/image_2.png" alt="Butter Croissant Box" class="w-10 h-10 rounded-lg object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface">20x Butter Croissant</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant">INV-2026-0183</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-body text-body-md text-on-surface">Kopi Senja Roastery</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-segment-b2b-container text-on-segment-b2b-container font-label text-label-sm">B2B</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3 text-right font-label text-label-lg text-on-surface tabular-nums">Rp 2.450.000</td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface-variant tabular-nums">17 Dec 2026</td>
+                <td class="px-gutter-lg py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Paid</span>
+                </td>
+                <td class="px-gutter-lg py-3 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" onclick="openOrderModal(&#39;Kopi Senja Roastery&#39;)" aria-label="Edit INV-2026-0183" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete INV-2026-0183" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="Paid" class="order-row hover:bg-surface-container-low transition-colors">
+                <td class="px-gutter-lg py-3">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="images/image_3.png" alt="Country Sourdough" class="w-10 h-10 rounded-lg object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface">6x Sourdough, 4x Tart</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant">INV-2026-0182</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-body text-body-md text-on-surface">Maya Sari</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-segment-reseller-container text-on-segment-reseller-container font-label text-label-sm">Reseller</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3 text-right font-label text-label-lg text-on-surface tabular-nums">Rp 610.000</td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface-variant tabular-nums">16 Dec 2026</td>
+                <td class="px-gutter-lg py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Paid</span>
+                </td>
+                <td class="px-gutter-lg py-3 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" onclick="openOrderModal(&#39;Maya Sari&#39;)" aria-label="Edit INV-2026-0182" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete INV-2026-0182" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="Paid" class="order-row hover:bg-surface-container-low transition-colors">
+                <td class="px-gutter-lg py-3">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="images/image_4.png" alt="Strawberry Shortcake" class="w-10 h-10 rounded-lg object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface">Strawberry Shortcake</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant">INV-2026-0181</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-body text-body-md text-on-surface">Budi Santoso</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-segment-retail-container text-on-segment-retail-container font-label text-label-sm">Retail</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-3 text-right font-label text-label-lg text-on-surface tabular-nums">Rp 385.000</td>
+                <td class="px-gutter-lg py-3 font-body text-body-md text-on-surface-variant tabular-nums">15 Dec 2026</td>
+                <td class="px-gutter-lg py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Paid</span>
+                </td>
+                <td class="px-gutter-lg py-3 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" onclick="openOrderModal(&#39;Budi Santoso&#39;)" aria-label="Edit INV-2026-0181" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete INV-2026-0181" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Order Modal -->
+  <div id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-nav-surface/50" hidden>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl w-full max-w-lg overflow-hidden flex flex-col">
+      <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+        <h2 id="order-modal-title" class="font-headline text-title-lg text-on-surface">Create Order</h2>
+        <button type="button" onclick="closeOrderModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form class="p-gutter-lg flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); closeOrderModal();">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Customer</span>
+            <select id="modal-order-customer" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option>Sari Dewi</option>
+              <option>Kopi Senja Roastery</option>
+              <option>Maya Sari</option>
+              <option>Budi Santoso</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Product</span>
+            <select class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option>Custom Tiered Cake (Rp 1.450.000)</option>
+              <option>Country Sourdough (Rp 65.000)</option>
+              <option>Butter Croissant Box (Rp 145.000)</option>
+              <option>Strawberry Shortcake (Rp 385.000)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Custom Cake Notes</span>
+          <textarea rows="3" placeholder="Inscription, dietary restrictions, pickup window..." class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Payment Proof / Cake Reference Image</span>
+          <label class="border-2 border-dashed border-outline-variant rounded-xl p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:border-primary hover:bg-surface-container-low">
+            <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cloud_upload</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Upload transfer receipt or cake sketch</span>
+              <span class="font-body text-body-sm text-on-surface-variant">PNG, JPG, or PDF up to 5 MB</span>
+            </div>
+            <input type="file" accept="image/*,.pdf" class="sr-only">
+          </label>
+        </div>
+
+        <footer class="pt-gutter-sm flex items-center justify-end gap-gutter-sm border-t border-outline-variant">
+          <button type="button" onclick="closeOrderModal()" class="px-gutter-md py-gutter-sm rounded-lg border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Save Order</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar(open) {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+    }
+
+    function openOrderModal(customer) {
+      var modal = document.getElementById('order-modal');
+      document.getElementById('order-modal-title').textContent = customer ? 'Edit Order' : 'Create Order';
+      if (customer) document.getElementById('modal-order-customer').value = customer;
+      modal.hidden = false;
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').hidden = true;
+    }
+
+    var currentStatus = 'All';
+    var currentQ = '';
+
+    function applyOrderFilters() {
+      document.querySelectorAll('.order-row').forEach(function(row) {
+        var st = row.getAttribute('data-status');
+        var mSt = currentStatus === 'All' || st === currentStatus;
+        var mQ = !currentQ || row.textContent.toLowerCase().indexOf(currentQ) !== -1;
+        row.hidden = !(mSt && mQ);
+      });
+    }
+
+    function selectStatus(st, btn) {
+      currentStatus = st;
+      document.querySelectorAll('.status-tab').forEach(function(t) {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('bg-primary', 'text-on-primary');
+        t.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      applyOrderFilters();
+    }
+
+    function filterOrders(q) {
+      currentQ = q.toLowerCase();
+      applyOrderFilters();
+    }
+
+    var dict = {
+      en: {
+        nav_overview: 'Overview', nav_orders: 'Orders', nav_customers: 'Customers', nav_products: 'Products', nav_logout: 'Logout',
+        page_title: 'Orders & Invoices', page_subtitle: 'Track custom cake references, Rupiah totals, and transfer proofs', btn_create: 'Create Order'
+      },
+      id: {
+        nav_overview: 'Ringkasan', nav_orders: 'Pesanan', nav_customers: 'Pelanggan', nav_products: 'Produk', nav_logout: 'Keluar',
+        page_title: 'Pesanan & Faktur', page_subtitle: 'Pantau referensi kue kustom, total Rupiah, dan bukti transfer', btn_create: 'Buat Pesanan'
+      }
+    };
+
+    function setLang(lang) {
+      var strings = dict[lang] || dict.en;
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        if (strings[key]) el.textContent = strings[key];
+      });
+      var btnId = document.getElementById('lang-id');
+      var btnEn = document.getElementById('lang-en');
+      if (lang === 'id') {
+        btnId.classList.add('bg-primary', 'text-on-primary'); btnId.classList.remove('text-on-nav-surface-variant');
+        btnEn.classList.remove('bg-primary', 'text-on-primary'); btnEn.classList.add('text-on-nav-surface-variant');
+      } else {
+        btnEn.classList.add('bg-primary', 'text-on-primary'); btnEn.classList.remove('text-on-nav-surface-variant');
+        btnId.classList.remove('bg-primary', 'text-on-primary'); btnId.classList.add('text-on-nav-surface-variant');
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers CRM — Bakery CRM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C25E28',
+        'on-primary': '#0E0E0E',
+        'primary-container': '#FDECE2',
+        'on-primary-container': '#7C330D',
+        'secondary': '#6B5B50',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EDE4',
+        'on-secondary-container': '#2B201A',
+        'nav-surface': '#1C1410',
+        'on-nav-surface': '#FAF6F0',
+        'on-nav-surface-variant': '#D6C8BD',
+        'nav-surface-hover': '#2B201A',
+        'background': '#FAF6F0',
+        'on-background': '#1C1410',
+        'surface': '#FAF6F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EDE4',
+        'surface-container': '#E7DFD5',
+        'surface-container-high': '#D6C8BD',
+        'on-surface': '#1C1410',
+        'on-surface-variant': '#6B5B50',
+        'outline': '#8C7B70',
+        'outline-variant': '#E7DFD5',
+        'success': '#2F6F4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F1E8',
+        'on-success-container': '#1E4D35',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'segment-retail-container': '#F1EDE8',
+        'on-segment-retail-container': '#4A3F37',
+        'segment-reseller-container': '#E8EAF6',
+        'on-segment-reseller-container': '#283593',
+        'segment-b2b-container': '#FCE8E6',
+        'on-segment-b2b-container': '#8C2D19',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-nav-surface/50 z-30 lg:hidden" hidden></div>
+
+    <!-- Deep Espresso Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[240px] min-h-[1024px] bg-nav-surface text-on-nav-surface flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="../dashboard/DashboardOverview.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bakery_dining</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-nav-surface leading-tight" data-design-text-token="title-md">Bakery CRM</span>
+              <span class="font-body text-body-sm text-on-nav-surface-variant" data-design-text-token="body-sm">Roti Artisan</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-on-nav-surface-variant hover:bg-nav-surface-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/DashboardOverview.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-on-nav-surface-variant hover:text-on-nav-surface hover:bg-nav-surface-hover font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-i18n="nav_overview" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../orders/OrdersInvoices.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-on-nav-surface-variant hover:text-on-nav-surface hover:bg-nav-surface-hover font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-i18n="nav_orders" data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="../customers/CustomersCRM.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg bg-nav-surface-hover text-on-nav-surface border-l-2 border-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-i18n="nav_customers" data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../products/ProductsCatalog.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-lg text-on-nav-surface-variant hover:text-on-nav-surface hover:bg-nav-surface-hover font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span data-i18n="nav_products" data-design-text-token="label-lg">Products</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-nav-surface-hover">
+        <div class="flex items-center justify-between px-2 py-1">
+          <span class="font-body text-body-sm text-on-nav-surface-variant" data-i18n="label_lang" data-design-text-token="body-sm">Language</span>
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center rounded-full bg-nav-surface-hover p-0.5 border border-outline">
+            <button type="button" id="lang-id" onclick="setLang(&#39;id&#39;)" class="px-2.5 py-0.5 rounded-full font-label text-label-md text-on-nav-surface-variant transition-colors duration-state-change">ID</button>
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-2.5 py-0.5 rounded-full font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">EN</button>
+          </div>
+        </div>
+
+        <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-lg text-on-nav-surface-variant hover:text-on-nav-surface hover:bg-nav-surface-hover font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-i18n="nav_logout" data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Slim Top Bar with Staff Profile on Top Right -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleSidebar(true)" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-label text-label-md text-on-surface-variant hidden sm:inline" data-design-text-token="label-md">Roti Artisan Backoffice</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="font-label text-label-md text-on-surface leading-tight" data-design-text-token="label-md">Ayu Pratama</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Operations Lead</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md">AP</div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Page Heading + Add Button -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-i18n="page_title" data-design-text-token="headline-lg">Customers Directory</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-i18n="page_subtitle" data-design-text-token="body-md">Select a customer row to inspect dietary notes and order history</p>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openCustomerModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          <span data-i18n="btn_add" data-design-text-token="label-lg">Add Customer</span>
+        </button>
+      </div>
+
+      <!-- Search + Segment Filter Pills -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-full md:max-w-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" oninput="filterCustomers(this.value)" placeholder="Search name, phone, or notes..." class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <div role="tablist" aria-label="Customer segment filter" class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" role="tab" aria-selected="true" onclick="selectSegment(&#39;All&#39;, this)" class="seg-pill px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectSegment(&#39;Retail&#39;, this)" class="seg-pill px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Retail</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectSegment(&#39;Reseller&#39;, this)" class="seg-pill px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Reseller</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectSegment(&#39;B2B&#39;, this)" class="seg-pill px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">B2B</button>
+        </div>
+      </div>
+
+      <!-- Master-Detail Grid: Left Customer Table + Right Slide-Over Detail Card -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left Customer List Table -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Customer</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Segment</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">Orders</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr data-segment="Retail" onclick="selectCustomer(&#39;Sari Dewi&#39;,&#39;sari.dewi@gmail.com&#39;,&#39;+62 812-3490-1122&#39;,&#39;Retail&#39;,&#39;Nut-free cakes, prefers low sugar frosting&#39;,&#39;14&#39;,&#39;Rp 6.850.000&#39;,&#39;../../images/avatar_sari.jpg&#39;, this)" class="customer-row cursor-pointer bg-primary-container/40 hover:bg-surface-container-low transition-colors">
+                  <td class="px-gutter-md py-3">
+                    <div class="flex items-center gap-gutter-sm">
+                      <img src="images/image_1.png" alt="Sari Dewi" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline-variant">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sari Dewi</span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">+62 812-3490-1122</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-segment-retail-container text-on-segment-retail-container font-label text-label-md">Retail</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right font-label text-label-md text-on-surface tabular-nums">14</td>
+                </tr>
+
+                <tr data-segment="B2B" onclick="selectCustomer(&#39;Kopi Senja Roastery&#39;,&#39;orders@kopisenja.co.id&#39;,&#39;+62 811-9820-4410&#39;,&#39;B2B&#39;,&#39;Daily 07:00 AM croissant drop, unsliced loaves&#39;,&#39;42&#39;,&#39;Rp 38.200.000&#39;,&#39;../../images/avatar_budi.jpg&#39;, this)" class="customer-row cursor-pointer hover:bg-surface-container-low transition-colors">
+                  <td class="px-gutter-md py-3">
+                    <div class="flex items-center gap-gutter-sm">
+                      <img src="images/image_2.png" alt="Kopi Senja Roastery" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline-variant">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kopi Senja Roastery</span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">+62 811-9820-4410</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-segment-b2b-container text-on-segment-b2b-container font-label text-label-md">B2B</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right font-label text-label-md text-on-surface tabular-nums">42</td>
+                </tr>
+
+                <tr data-segment="Reseller" onclick="selectCustomer(&#39;Maya Sari&#39;,&#39;maya.bakerybox@yahoo.com&#39;,&#39;+62 818-2211-8890&#39;,&#39;Reseller&#39;,&#39;Individual kraft boxes, halal-certified only&#39;,&#39;27&#39;,&#39;Rp 14.900.000&#39;,&#39;../../images/avatar_maya.jpg&#39;, this)" class="customer-row cursor-pointer hover:bg-surface-container-low transition-colors">
+                  <td class="px-gutter-md py-3">
+                    <div class="flex items-center gap-gutter-sm">
+                      <img src="images/image_3.png" alt="Maya Sari" class="w-9 h-9 rounded-full object-cover shrink-0 border border-outline-variant">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Maya Sari</span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">+62 818-2211-8890</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-segment-reseller-container text-on-segment-reseller-container font-label text-label-md">Reseller</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right font-label text-label-md text-on-surface tabular-nums">27</td>
+                </tr>
+
+                <tr data-segment="B2B" onclick="selectCustomer(&#39;Hotel Tugu Artisan&#39;,&#39;fnb@hoteltugu.id&#39;,&#39;+62 21-5790-3321&#39;,&#39;B2B&#39;,&#39;Net-14 invoicing, gluten-free tart option on Fridays&#39;,&#39;19&#39;,&#39;Rp 22.450.000&#39;,&#39;&#39;, this)" class="customer-row cursor-pointer hover:bg-surface-container-low transition-colors">
+                  <td class="px-gutter-md py-3">
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-9 h-9 rounded-full bg-segment-b2b-container text-on-segment-b2b-container flex items-center justify-center font-label text-label-md shrink-0">HT</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hotel Tugu Artisan</span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">+62 21-5790-3321</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-segment-b2b-container text-on-segment-b2b-container font-label text-label-md">B2B</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right font-label text-label-md text-on-surface tabular-nums">19</td>
+                </tr>
+
+                <tr data-segment="Retail" onclick="selectCustomer(&#39;Budi Santoso&#39;,&#39;budi.santoso@outlook.com&#39;,&#39;+62 813-7744-5501&#39;,&#39;Retail&#39;,&#39;Dairy-sensitive; prefers sourdough &amp; dark chocolate&#39;,&#39;8&#39;,&#39;Rp 2.940.000&#39;,&#39;&#39;, this)" class="customer-row cursor-pointer hover:bg-surface-container-low transition-colors">
+                  <td class="px-gutter-md py-3">
+                    <div class="flex items-center gap-gutter-sm">
+                      <div class="w-9 h-9 rounded-full bg-segment-retail-container text-on-segment-retail-container flex items-center justify-center font-label text-label-md shrink-0">BS</div>
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Budi Santoso</span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">+62 813-7744-5501</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-segment-retail-container text-on-segment-retail-container font-label text-label-md">Retail</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right font-label text-label-md text-on-surface tabular-nums">8</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right-hand Slide-Over Detail Card -->
+        <aside aria-label="Selected customer details" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <img id="detail-avatar" src="images/image_1.png" alt="Sari Dewi" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-1">
+                <h2 id="detail-name" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sari Dewi</h2>
+                <span id="detail-segment" class="inline-flex self-start items-center px-2.5 py-0.5 rounded-full bg-segment-retail-container text-on-segment-retail-container font-label text-label-md">Retail</span>
+              </div>
+            </div>
+            <button type="button" onclick="openCustomerModal(document.getElementById(&#39;detail-name&#39;).textContent)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+              <span>Edit</span>
+            </button>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md rounded-xl bg-surface-container-low border border-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Phone / WhatsApp</span>
+              <span id="detail-phone" class="font-body text-body-md text-on-surface tabular-nums">+62 812-3490-1122</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Email</span>
+              <span id="detail-email" class="font-body text-body-md text-on-surface truncate">sari.dewi@gmail.com</span>
+            </div>
+          </div>
+
+          <!-- Allergy & Preference Notes -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Preference &amp; Allergy Notes</span>
+            <p id="detail-notes" class="p-gutter-md rounded-xl border border-outline-variant bg-background font-body text-body-md text-on-surface">
+              Nut-free cakes, prefers low sugar frosting
+            </p>
+          </div>
+
+          <!-- Recent Order Summary -->
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Recent Orders</span>
+              <span id="detail-orders" class="font-headline text-headline-lg text-on-surface tabular-nums">14</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Total Spend</span>
+              <span id="detail-spend" class="font-headline text-headline-lg text-on-surface tabular-nums">Rp 6.850.000</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Customer Modal -->
+  <div id="customer-modal" role="dialog" aria-modal="true" aria-labelledby="customer-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-nav-surface/50" hidden>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl w-full max-w-lg overflow-hidden flex flex-col">
+      <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+        <h2 id="customer-modal-title" class="font-headline text-title-lg text-on-surface">Add Customer</h2>
+        <button type="button" onclick="closeCustomerModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form class="p-gutter-lg flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); closeCustomerModal();">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Avatar Photo</span>
+          <label class="border-2 border-dashed border-outline-variant rounded-xl p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:border-primary hover:bg-surface-container-low transition-colors">
+            <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Drop avatar image or click to browse</span>
+              <span class="font-body text-body-sm text-on-surface-variant">JPG or PNG up to 2 MB</span>
+            </div>
+            <input type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Full Name / Business</span>
+          <input id="modal-customer-name" type="text" placeholder="e.g. Sari Dewi" required class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Phone</span>
+            <input type="tel" placeholder="+62 812-0000-0000" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Segment</span>
+            <select class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option>Retail</option>
+              <option>Reseller</option>
+              <option>B2B</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Preference / Allergy Notes</span>
+          <textarea rows="3" placeholder="Nut-free, halal packaging, delivery time..." class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+        </label>
+
+        <footer class="pt-gutter-sm flex items-center justify-end gap-gutter-sm border-t border-outline-variant">
+          <button type="button" onclick="closeCustomerModal()" class="px-gutter-md py-gutter-sm rounded-lg border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low">Cancel</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded-lg bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Save Customer</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="68a766aa71bb0400===../../images/avatar_sari.jpg">
+    function toggleSidebar(open) {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+    }
+
+    var currentSeg = 'All';
+    var currentQuery = '';
+
+    function applyCustomerFilters() {
+      document.querySelectorAll('.customer-row').forEach(function(row) {
+        var seg = row.getAttribute('data-segment');
+        var matchSeg = currentSeg === 'All' || seg === currentSeg;
+        var matchQ = !currentQuery || row.textContent.toLowerCase().indexOf(currentQuery) !== -1;
+        row.hidden = !(matchSeg && matchQ);
+      });
+    }
+
+    function selectSegment(seg, btn) {
+      currentSeg = seg;
+      document.querySelectorAll('.seg-pill').forEach(function(p) {
+        p.setAttribute('aria-selected', 'false');
+        p.classList.remove('bg-primary', 'text-on-primary');
+        p.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      applyCustomerFilters();
+    }
+
+    function filterCustomers(q) {
+      currentQuery = q.toLowerCase();
+      applyCustomerFilters();
+    }
+
+    function selectCustomer(name, email, phone, seg, notes, orders, spend, avatar, row) {
+      document.querySelectorAll('.customer-row').forEach(function(r) {
+        r.classList.remove('bg-primary-container/40');
+      });
+      if (row) row.classList.add('bg-primary-container/40');
+      document.getElementById('detail-name').textContent = name;
+      document.getElementById('detail-email').textContent = email;
+      document.getElementById('detail-phone').textContent = phone;
+      document.getElementById('detail-segment').textContent = seg;
+      document.getElementById('detail-notes').textContent = notes;
+      document.getElementById('detail-orders').textContent = orders;
+      document.getElementById('detail-spend').textContent = spend;
+      var img = document.getElementById('detail-avatar');
+      img.src = avatar || 'https://lh3.googleusercontent.com/aida/ALJJyrCmV8DpVTFsvzAzYbE2yHGdy1L4je4mVTDQwBu4P2C7_kdgcum08qe8L78X--O1vuTNOKcBr-tYyMU3D_SQ61PLs3SeVTusaeBIh1zRZWfkIPf_c6gYjyhQo2PupnYEkwDeTmSuEYZmXGvfBuz_trdPqbcU3PtW7S90G5alnviD_N_9B8s65nJiHY8Emx9lDVQRZNIx4vYRwyseaC3M0avQUapbIeEsdDL1r54kZE3do2VEUA';
+      img.alt = name;
+    }
+
+    function openCustomerModal(name) {
+      var modal = document.getElementById('customer-modal');
+      document.getElementById('customer-modal-title').textContent = name ? 'Edit Customer' : 'Add Customer';
+      document.getElementById('modal-customer-name').value = name || '';
+      modal.hidden = false;
+    }
+
+    function closeCustomerModal() {
+      document.getElementById('customer-modal').hidden = true;
+    }
+
+    var dict = {
+      en: {
+        nav_overview: 'Overview', nav_orders: 'Orders', nav_customers: 'Customers', nav_products: 'Products', nav_logout: 'Logout',
+        page_title: 'Customers Directory', page_subtitle: 'Select a customer row to inspect dietary notes and order history', btn_add: 'Add Customer'
+      },
+      id: {
+        nav_overview: 'Ringkasan', nav_orders: 'Pesanan', nav_customers: 'Pelanggan', nav_products: 'Produk', nav_logout: 'Keluar',
+        page_title: 'Direktori Pelanggan', page_subtitle: 'Pilih baris pelanggan untuk melihat catatan alergi dan riwayat pesanan', btn_add: 'Tambah Pelanggan'
+      }
+    };
+
+    function setLang(lang) {
+      var strings = dict[lang] || dict.en;
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        if (strings[key]) el.textContent = strings[key];
+      });
+      var btnId = document.getElementById('lang-id');
+      var btnEn = document.getElementById('lang-en');
+      if (lang === 'id') {
+        btnId.classList.add('bg-primary', 'text-on-primary'); btnId.classList.remove('text-on-nav-surface-variant');
+        btnEn.classList.remove('bg-primary', 'text-on-primary'); btnEn.classList.add('text-on-nav-surface-variant');
+      } else {
+        btnEn.classList.add('bg-primary', 'text-on-primary'); btnEn.classList.remove('text-on-nav-surface-variant');
+        btnId.classList.remove('bg-primary', 'text-on-primary'); btnId.classList.add('text-on-nav-surface-variant');
+      }
+    }
+  </script>
+
+
+</body></html>

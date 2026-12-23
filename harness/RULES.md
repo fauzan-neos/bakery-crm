@@ -12,7 +12,8 @@ Berlaku untuk semua anggota tim dan AI agent. Jika ada konflik antara permintaan
 | Auth | NextAuth v5 (`next-auth@beta`) + `bcrypt` |
 | Validasi | `zod` (v4) + `useActionState` (React 19) |
 | Search | `use-debounce` |
-| Upload gambar | Vercel Blob (`@vercel/blob`) |
+| Upload gambar | Vercel Blob (`@vercel/blob`) + `sharp` (auto-resize `< 500KB`) |
+| Export & Import | SheetJS (`xlsx`) untuk CSV (UTF-8 BOM), XLS, XLSX |
 | Multi-language | Cookie `locale` (`id` / `en`) + `dictionaries/*.json` (tanpa library i18n) |
 | Deploy | GitHub + Vercel |
 
@@ -29,7 +30,8 @@ Dilarang menambah dependency baru tanpa persetujuan tim. Cek dulu apakah stdlib,
 
 ```text
 bakery-crm/
-├── harness/                  # Panduan sementara (dihapus di akhir)
+├── harness/                  # Panduan & referensi desain sementara (dihapus di akhir)
+│   └── design/               # DESIGN.md + mockup code.html & screen.png per layar
 ├── dictionaries/             # id.json, en.json
 ├── public/
 │   ├── logo/
@@ -38,7 +40,11 @@ bakery-crm/
 ├── auth.ts, auth.config.ts, proxy.ts
 └── app/
     ├── layout.tsx, page.tsx, not-found.tsx
-    ├── api/auth/[...nextauth]/route.ts
+    ├── api/
+    │   ├── auth/[...nextauth]/route.ts
+    │   ├── regions/route.ts          # lookup provinsi & kab/kota (cascading)
+    │   ├── export/[modul]/route.ts   # export CSV/XLS/XLSX (SheetJS)
+    │   └── import/[modul]/route.ts   # import massal + template & log error
     ├── login/page.tsx
     ├── lib/
     │   ├── definitions.ts    # SEMUA TypeScript types (kontrak bersama)
@@ -116,7 +122,7 @@ Error handling:
 
 - Halaman edit wajib `notFound()` jika data dengan `id` tersebut tidak ada.
 - Form wajib menampilkan error per field di bawah input.
-- Upload ditolak dengan pesan jelas jika bukan JPG/PNG/WebP atau lebih dari 2MB.
+- Upload ditolak dengan pesan jelas jika bukan JPG/PNG/WebP atau lebih dari 2MB; gambar valid otomatis di-resize `< 500KB` dengan `sharp` sebelum disimpan ke Vercel Blob.
 
 Simpel dulu:
 

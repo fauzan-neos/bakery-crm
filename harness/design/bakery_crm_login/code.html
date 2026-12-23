@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Bakery CRM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C25E28',
+        'on-primary': '#0E0E0E',
+        'primary-container': '#FDECE2',
+        'on-primary-container': '#7C330D',
+        'secondary': '#6B5B50',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F3EDE4',
+        'on-secondary-container': '#2B201A',
+        'nav-surface': '#1C1410',
+        'on-nav-surface': '#FAF6F0',
+        'on-nav-surface-variant': '#D6C8BD',
+        'nav-surface-hover': '#2B201A',
+        'background': '#FAF6F0',
+        'on-background': '#1C1410',
+        'surface': '#FAF6F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EDE4',
+        'surface-container': '#E7DFD5',
+        'surface-container-high': '#D6C8BD',
+        'on-surface': '#1C1410',
+        'on-surface-variant': '#6B5B50',
+        'outline': '#8C7B70',
+        'outline-variant': '#E7DFD5',
+        'success': '#2F6F4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F1E8',
+        'on-success-container': '#1E4D35',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'segment-retail-container': '#F1EDE8',
+        'on-segment-retail-container': '#4A3F37',
+        'segment-reseller-container': '#E8EAF6',
+        'on-segment-reseller-container': '#283593',
+        'segment-b2b-container': '#FCE8E6',
+        'on-segment-b2b-container': '#8C2D19',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Editorial Photo Panel -->
+    <section class="relative min-h-[320px] lg:min-h-[1024px] bg-nav-surface overflow-hidden flex flex-col justify-between p-gutter-xl" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <img src="images/image_1.png" alt="Artisan baker dusting flour over fresh sourdough loaves" class="absolute inset-0 w-full h-full object-cover opacity-65">
+      <div class="absolute inset-0 bg-gradient-to-t from-nav-surface via-nav-surface/50 to-nav-surface/30"></div>
+
+      <!-- Top Brand Mark -->
+      <div class="relative z-10 flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bakery_dining</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-nav-surface leading-tight" data-design-text-token="title-lg">Bakery CRM</span>
+          <span class="font-body text-body-sm text-on-nav-surface-variant" data-design-text-token="body-sm">Roti Artisan Jakarta</span>
+        </div>
+      </div>
+
+      <!-- Bottom Brand Quote -->
+      <div class="relative z-10 max-w-md flex flex-col gap-gutter-sm pt-gutter-xl">
+        <blockquote class="font-headline text-headline-lg text-on-nav-surface text-balance" data-design-text-token="headline-lg">
+          “Every loaf leaves the deck oven at 05:30 AM. Our backoffice keeps every wholesale drop and custom cake on schedule.”
+        </blockquote>
+        <p class="font-body text-body-md text-on-nav-surface-variant" data-design-text-token="body-md">
+          Ayu Pratama — Head of Operations, Roti Artisan
+        </p>
+      </div>
+    </section>
+
+    <!-- Right Clean Login Form Panel -->
+    <section class="bg-background flex flex-col items-center justify-center px-gutter-lg py-gutter-xl">
+      <div class="w-full max-w-[420px] bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Staff Sign In</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Access daily orders, customer notes, and Rupiah invoices.</p>
+        </div>
+
+        <!-- Inline Error Alert Banner -->
+        <div id="login-error-banner" role="alert" class="flex items-start gap-gutter-sm p-3 rounded-lg border border-error bg-error-container text-on-error-container">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex-1">
+            <p class="font-label text-label-md" data-design-text-token="label-md">Invalid email or password</p>
+            <p class="font-body text-body-sm" data-design-text-token="body-sm">Please verify your staff credentials and try again.</p>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;login-error-banner&#39;).hidden = true" aria-label="Dismiss error" class="text-on-error-container hover:opacity-75">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form id="login-form" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); handleLogin();">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Work email</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="email-input" type="email" value="ayu.pratama@rotiartisan.id" placeholder="staff@rotiartisan.id" required class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+              <a href="#reset" class="font-label text-label-md text-on-primary-container hover:underline" data-design-text-token="label-md">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password-input" type="password" value="artisan2026" placeholder="Enter your password" autocomplete="current-password" required class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-10 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              <button type="button" id="toggle-password" aria-label="Toggle password visibility" onclick="togglePassword()" class="absolute right-3 text-on-surface-variant hover:text-on-surface">
+                <span id="toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Keep me signed in</span>
+            </label>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-lg bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Sign In to Backoffice</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function togglePassword() {
+      var input = document.getElementById('password-input');
+      var icon = document.getElementById('toggle-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+    function handleLogin() {
+      var email = document.getElementById('email-input').value.trim();
+      var pass = document.getElementById('password-input').value.trim();
+      var banner = document.getElementById('login-error-banner');
+      if (!email || pass.length < 6) {
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
+    }
+  </script>
+
+
+</body></html>

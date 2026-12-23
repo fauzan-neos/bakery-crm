@@ -8,6 +8,9 @@ Dokumen ini berisi skema database, pembagian tugas per orang (`O1`–`O4`), urut
 
 ## 1. Skema Database (Neon PostgreSQL)
 
+Database ini dipakai bersama dengan repo **`bakery-storefront`** (satu `POSTGRES_URL` dan satu Vercel Blob store).
+**Aturan kontrak**: `bakery-crm` adalah **pemilik tunggal skema DB** (`scripts/seed.ts` dan perubahan kolom hanya dilakukan dari repo ini).
+
 Semua nominal uang disimpan sebagai `INT` dalam **rupiah** (tanpa desimal).
 
 ```sql
@@ -17,22 +20,36 @@ CREATE TABLE IF NOT EXISTS users (
   name VARCHAR(255) NOT NULL,
   email TEXT NOT NULL UNIQUE,
   password TEXT NOT NULL,
-  role VARCHAR(20) NOT NULL DEFAULT 'staff' -- 'admin' | 'staff'
+  role VARCHAR(20) NOT NULL DEFAULT 'staff', -- 'admin' | 'staff'
+  image_url TEXT
 );
 
--- 2. customers
+-- 2. region (Kode Dagri Kemendagri: provinsi & kabupaten/kota)
+CREATE TABLE IF NOT EXISTS region (
+  code VARCHAR(10) PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  level VARCHAR(20) NOT NULL CHECK (level IN ('province', 'city')),
+  parent_code VARCHAR(10) REFERENCES region(code) ON DELETE CASCADE
+);
+
+-- 3. customers
 CREATE TABLE IF NOT EXISTS customers (
   id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
-  email VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
   phone VARCHAR(50),
+  gender VARCHAR(1) CHECK (gender IN ('M', 'F')),
+  birthdate DATE,
+  address TEXT,
+  province VARCHAR(10) REFERENCES region(code),
+  city VARCHAR(10) REFERENCES region(code),
   segment VARCHAR(20) NOT NULL DEFAULT 'retail', -- 'retail' | 'reseller' | 'b2b'
   notes TEXT,
   image_url TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 3. products
+-- 4. products
 CREATE TABLE IF NOT EXISTS products (
   id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
@@ -131,7 +148,7 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 - **Pemilik**: `O1` | **Dependensi**: -
 - **File**: `package.json`, `tsconfig.json`, `next.config.ts`, `app/globals.css`, `.env.example`
 - **Selesai jika**:
-  - `package.json` terpasang dependency final sesuai `RULES.md` (`next`, `react`, `react-dom`, `@vercel/postgres`, `next-auth@beta`, `bcrypt`, `zod`, `use-debounce`, `@vercel/blob`, `clsx`, `@heroicons/react`, `@tailwindcss/forms`).
+  - `package.json` terpasang dependency final sesuai `RULES.md` (`next`, `react`, `react-dom`, `@vercel/postgres`, `next-auth@beta`, `bcrypt`, `zod`, `use-debounce`, `@vercel/blob`, `sharp`, `xlsx`, `clsx`, `@heroicons/react`, `@tailwindcss/forms`).
   - `next.config.ts` mengizinkan domain gambar remote (`images.remotePatterns` untuk Vercel Blob / placeholder).
   - `npm run build` berjalan tanpa error konfigurasi.
 
@@ -139,13 +156,13 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 - **Pemilik**: `O1` | **Dependensi**: `O1-01`
 - **File**: `app/lib/definitions.ts`
 - **Selesai jika**:
-  - Mengekspor type: `User`, `Customer`, `CustomerForm`, `Product`, `ProductForm`, `Invoice`, `InvoicesTable`, `InvoiceForm`, `Revenue`, `ActionState` (`{ errors?: Record<string, string[]>; message?: string | null }`), dan `Locale` (`'id' | 'en'`).
+  - Mengekspor type: `User`, `Region`, `Customer`, `CustomerForm`, `Product`, `ProductForm`, `Invoice`, `InvoicesTable`, `InvoiceForm`, `Revenue`, `ActionState` (`{ errors?: Record<string, string[]>; message?: string | null }`), dan `Locale` (`'id' | 'en'`).
 
 ### `O1-03` — Database Seed
 - **Pemilik**: `O1` | **Dependensi**: `O1-01`, `O1-02`
 - **File**: `scripts/seed.ts` (hapus `scripts/seed.example.ts`)
 - **Selesai jika**:
-  - Membuat 5 tabel (`users`, `customers`, `products`, `invoices`, `revenue`) dan mengisi data awal secara idempotent (`ON CONFLICT DO NOTHING`).
+  - Membuat 6 tabel (`users`, `region`, `customers`, `products`, `invoices`, `revenue`) dan mengisi data awal (termasuk data `region` Kode Dagri) secara idempotent (`ON CONFLICT DO NOTHING`).
   - Password user di-hash menggunakan `bcrypt`.
 
 ### `O1-04` — Sistem Multi-Language (ID/EN)
@@ -161,7 +178,7 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 - **File**: `app/lib/utils/format.ts` (hapus `format.example.ts`), `app/lib/utils/upload.ts`
 - **Selesai jika**:
   - `format.ts` mengekspor `formatCurrency`, `formatDateToLocal`, `generatePagination`.
-  - `upload.ts` mengekspor helper upload ke Vercel Blob dengan validasi MIME (`image/jpeg`, `image/png`, `image/webp`) dan ukuran maksimal `2MB`.
+  - `upload.ts` mengekspor helper upload ke Vercel Blob dengan validasi MIME (`image/jpeg`, `image/png`, `image/webp`), ukuran maksimal `2MB`, dan auto-resize `< 500KB` pakai `sharp`.
 
 ### `O1-06` — Komponen Shared Dasar
 - **Pemilik**: `O1` (`button`, `status-badge`, `field-error`), `O3` (`image-upload`), `O4` (`search`, `pagination`, `breadcrumbs`, `skeletons`)
@@ -206,7 +223,7 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 - **Dependensi**: `O1-02`, `O1-03`
 - **File**: `app/lib/data/dashboard.ts`
 - **Selesai jika**:
-  - Mengekspor `fetchCardData()` (total omzet `paid`, total `pending`, jumlah invoice, jumlah customer), `fetchRevenue()` (12 bulan), dan `fetchLatestInvoices()` (5 transaksi terbaru).
+  - Mengekspor `fetchCardData()` (total omzet `paid`, total `pending`, jumlah invoice, jumlah customer aktif yang punya minimal 1 invoice `paid`), `fetchRevenue()` (12 bulan), dan `fetchLatestInvoices()` (5 transaksi terbaru).
   - Semua query dibungkus `try/catch` dan melempar `Error` yang jelas.
 
 #### `O2-02` — UI Dashboard & Halaman Utama
@@ -232,14 +249,16 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 - **File**: `app/lib/data/customers.ts`, `app/lib/actions/customers.ts`
 - **Selesai jika**:
   - `data/customers.ts` mengekspor `fetchFilteredCustomers`, `fetchCustomersPages`, `fetchCustomerById`, `fetchCustomerOptions`.
+  - `fetchFilteredCustomers` membedakan **Customer** (punya minimal 1 invoice `'paid'`) vs **Lead / Prospek** (baru punya invoice `'pending'` / belum bayar) lewat query `EXISTS (...)` tanpa ubah skema tabel.
   - `actions/customers.ts` mengekspor `createCustomer`, `updateCustomer`, `deleteCustomer` dengan validasi Zod `safeParse`, upload avatar opsional via `upload.ts`, `revalidatePath`, dan `redirect`.
 
 #### `O3-02` — Halaman & UI Customers
 - **Dependensi**: `O3-01`, `O1-06`
 - **File**: `app/ui/customers/{customers-table,customer-form}.tsx`, `app/dashboard/customers/{page,create/page,[id]/edit/page}.tsx` (hapus `*.example.*` di folder terkait)
 - **Selesai jika**:
-  - List customers mendukung search (`?query=`) + pagination (`?page=`), menampilkan segmen (`retail`/`reseller`/`b2b`), kontak, catatan CRM, dan avatar.
-  - Form create & edit menampilkan error per field; halaman edit memanggil `notFound()` jika customer tidak ditemukan.
+  - List customers mendukung search (`?query=`) + pagination (`?page=`), menampilkan segmen (`retail`/`reseller`/`b2b`), badge status (`Customer` jika sudah ada invoice `paid`, `Lead` jika belum), kontak, wilayah, catatan CRM, dan avatar.
+  - Form create & edit mendukung profil lengkap (`gender`, `birthdate`, `address`) + cascading dropdown Provinsi dan Kabupaten/Kota (`app/api/regions/route.ts`), menampilkan error per field; halaman edit memanggil `notFound()` jika customer tidak ditemukan.
+  - Mendukung Export (CSV UTF-8 BOM, XLS, XLSX) dan Import massal Customers (`app/api/export/customers/route.ts`, `app/api/import/customers/route.ts`) lengkap dengan unduh template, validasi duplikasi email/wilayah/tanggal, dan log error per baris.
 
 #### `O3-03` — Data & Actions Products
 - **Dependensi**: `O1-02`, `O1-05`
@@ -271,6 +290,7 @@ Semua task Fase 0 wajib selesai dan di-merge ke `main` sebelum tim mulai bekerja
 - **File**: `app/ui/invoices/{invoices-table,invoice-form}.tsx`, `app/dashboard/invoices/{page,create/page,[id]/edit/page}.tsx` (hapus `*.example.*` di folder terkait)
 - **Selesai jika**:
   - List invoices mendukung search, filter status (`all`/`pending`/`paid`), pagination, badge status, serta tombol edit & delete.
+  - Mendukung Export (CSV UTF-8 BOM, XLS, XLSX) dan Import massal Invoices (`app/api/export/invoices/route.ts`, `app/api/import/invoices/route.ts`) lengkap dengan unduh template, lookup relasi customer, parsing tanggal serial Excel & ISO, dan log error per baris.
   - Form create & edit memilih customer + product (opsional), mengisi nominal, status, catatan custom cake, dan upload foto referensi/bukti bayar; menampilkan error per field.
   - Halaman edit memanggil `notFound()` jika invoice tidak ada.
 
