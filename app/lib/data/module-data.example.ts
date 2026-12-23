@@ -54,3 +54,19 @@ export async function fetchExampleById(id: string) {
     throw new Error('Failed to fetch record.');
   }
 }
+
+export async function fetchExampleByAvailable() {
+  try {
+    const data = await sql<ExampleRecord>
+    `
+      SELECT id, name, price
+      FROM example_table
+      WHERE is_available = TRUE
+      ORDER BY name ASC
+    `;
+    return data.rows;
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch product options.');
+  }
+}
