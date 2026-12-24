@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-red-hat-text), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FAF6F0;
+  color: #1C1410;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
