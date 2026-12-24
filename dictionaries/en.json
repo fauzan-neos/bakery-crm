@@ -1,0 +1,79 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "invoices": "Orders & Invoices",
+    "customers": "Customers",
+    "products": "Bakery Products",
+    "logout": "Sign Out",
+    "language": "Language"
+  },
+  "common": {
+    "appName": "Bakery CRM",
+    "search": "Search...",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "loading": "Processing...",
+    "noData": "No data available.",
+    "actions": "Actions",
+    "status": "Status",
+    "all": "All",
+    "previous": "Previous",
+    "next": "Next",
+    "goToDashboard": "Go to Dashboard",
+    "goToLogin": "Sign In"
+  },
+  "auth": {
+    "landingBadge": "Artisan Bakery Management System",
+    "landingTitle": "Manage Customers, Bakery Catalog, and Invoices in One Place",
+    "landingSubtitle": "Track daily revenue, customer leads, custom cake orders, and transaction reports cleanly and effortlessly.",
+    "loginTitle": "Sign in to Bakery CRM",
+    "loginSubtitle": "Use your registered staff or admin account to continue.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@bakerycrm.id",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign In",
+    "submitting": "Signing in...",
+    "invalidCredentials": "Invalid email or password.",
+    "unexpectedError": "Something went wrong while signing in. Please try again."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidNumber": "Please enter a valid number.",
+    "minAmount": "Amount must be greater than 0.",
+    "invalidImageType": "Image must be in JPG, PNG, or WebP format.",
+    "imageTooLarge": "Maximum image size is 2MB.",
+    "checkInputs": "Please review your inputs.",
+    "databaseError": "A database error occurred. Please try again."
+  },
+  "dashboard": {
+    "title": "Dashboard Overview",
+    "subtitle": "Monitor sales performance, pending invoices, and active customers.",
+    "collected": "Collected Revenue",
+    "pending": "Pending Invoices",
+    "totalInvoices": "Total Invoices",
+    "totalCustomers": "Active Customers",
+    "revenueTitle": "Last 12 Months Revenue",
+    "revenueSubtitle": "Monthly revenue totals (IDR)",
+    "latestInvoicesTitle": "Latest Invoices",
+    "latestInvoicesSubtitle": "5 most recent incoming transactions",
+    "viewAllInvoices": "View all invoices",
+    "statusPaid": "Paid",
+    "statusPending": "Pending",
+    "emptyRevenue": "No revenue data available.",
+    "emptyInvoices": "No recent transactions."
+  },
+  "errors": {
+    "somethingWentWrong": "Something Went Wrong",
+    "somethingWentWrongDesc": "Sorry, we ran into an issue while loading this page.",
+    "tryAgain": "Try Again",
+    "notFoundTitle": "Page Not Found",
+    "notFoundDesc": "The requested resource could not be found or has been removed.",
+    "backToDashboard": "Back to Dashboard"
+  }
+}
