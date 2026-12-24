@@ -1,0 +1,79 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "invoices": "Pesanan & Invoice",
+    "customers": "Pelanggan",
+    "products": "Produk Bakery",
+    "logout": "Keluar",
+    "language": "Bahasa"
+  },
+  "common": {
+    "appName": "Bakery CRM",
+    "search": "Cari...",
+    "create": "Tambah",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "back": "Kembali",
+    "loading": "Memproses...",
+    "noData": "Belum ada data.",
+    "actions": "Aksi",
+    "status": "Status",
+    "all": "Semua",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "goToDashboard": "Buka Dashboard",
+    "goToLogin": "Masuk"
+  },
+  "auth": {
+    "landingBadge": "Sistem Manajemen Artisan Bakery",
+    "landingTitle": "Kelola Pelanggan, Katalog Roti, dan Invoice dalam Satu Tempat",
+    "landingSubtitle": "Pantau omzet harian, prospek pelanggan, pesanan kue custom, hingga laporan transaksi dengan cepat dan rapi.",
+    "loginTitle": "Masuk ke Bakery CRM",
+    "loginSubtitle": "Gunakan akun staf atau admin yang terdaftar untuk melanjutkan.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "nama@bakerycrm.id",
+    "passwordLabel": "Kata Sandi",
+    "passwordPlaceholder": "Masukkan kata sandi",
+    "submit": "Masuk",
+    "submitting": "Memverifikasi...",
+    "invalidCredentials": "Email atau kata sandi tidak valid.",
+    "unexpectedError": "Terjadi kesalahan saat masuk. Silakan coba lagi."
+  },
+  "validation": {
+    "required": "Field ini wajib diisi.",
+    "invalidEmail": "Format email tidak valid.",
+    "invalidNumber": "Nilai harus berupa angka yang valid.",
+    "minAmount": "Nominal harus lebih dari 0.",
+    "invalidImageType": "Format gambar harus JPG, PNG, atau WebP.",
+    "imageTooLarge": "Ukuran gambar maksimal 2MB.",
+    "checkInputs": "Periksa kembali input Anda.",
+    "databaseError": "Terjadi kesalahan pada database. Silakan coba lagi."
+  },
+  "dashboard": {
+    "title": "Ringkasan Dashboard",
+    "subtitle": "Pantau performa penjualan, tagihan tertunda, dan pelanggan aktif.",
+    "collected": "Omzet Lunas",
+    "pending": "Tagihan Pending",
+    "totalInvoices": "Total Invoice",
+    "totalCustomers": "Pelanggan Aktif",
+    "revenueTitle": "Pendapatan 12 Bulan Terakhir",
+    "revenueSubtitle": "Total omzet bulanan (IDR)",
+    "latestInvoicesTitle": "Transaksi Terbaru",
+    "latestInvoicesSubtitle": "5 invoice terbaru yang masuk",
+    "viewAllInvoices": "Lihat semua invoice",
+    "statusPaid": "Lunas",
+    "statusPending": "Pending",
+    "emptyRevenue": "Belum ada data pendapatan.",
+    "emptyInvoices": "Belum ada transaksi terbaru."
+  },
+  "errors": {
+    "somethingWentWrong": "Terjadi Kesalahan",
+    "somethingWentWrongDesc": "Maaf, sistem mengalami kendala saat memuat halaman ini.",
+    "tryAgain": "Coba Lagi",
+    "notFoundTitle": "Halaman Tidak Ditemukan",
+    "notFoundDesc": "Data atau halaman yang Anda cari tidak tersedia atau telah dihapus.",
+    "backToDashboard": "Kembali ke Dashboard"
+  }
+}
