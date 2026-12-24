@@ -1,91 +1,124 @@
-import { fetchRevenue } from '@/app/lib/data/dashboard';
-import type { Locale } from '@/app/lib/definitions';
-import { formatCurrency } from '@/app/lib/utils/format';
+import { fetchOrdersBySegment } from '@/app/lib/data/dashboard';
+import type { CustomerSegment } from '@/app/lib/definitions';
 
 interface RevenueChartProps {
-  locale: Locale;
   labels: {
     title: string;
     subtitle: string;
-    empty: string;
+    ordersUnit: string;
+    retail: string;
+    b2b: string;
+    reseller: string;
   };
 }
 
-export default async function RevenueChart({
-  locale,
-  labels,
-}: RevenueChartProps) {
-  const revenue = await fetchRevenue();
+const SEGMENT_COLORS: Record<CustomerSegment, { stroke: string; dot: string }> =
+  {
+    retail: { stroke: '#C25E28', dot: 'bg-[#C25E28]' },
+    b2b: { stroke: '#1C1410', dot: 'bg-[#1C1410]' },
+    reseller: { stroke: '#2F6F4E', dot: 'bg-[#2F6F4E]' },
+  };
 
-  if (revenue.length === 0) {
-    return (
-      <section className="rounded-2xl border border-[#E7DFD5] bg-white p-6 lg:col-span-4">
-        <h2 className="text-lg font-semibold text-[#1C1410]">{labels.title}</h2>
-        <p className="mt-1 text-xs text-[#6B5B50]">{labels.subtitle}</p>
-        <p className="mt-12 text-center text-sm text-[#6B5B50]">
-          {labels.empty}
-        </p>
-      </section>
-    );
-  }
+export default async function RevenueChart({ labels }: RevenueChartProps) {
+  const segments = await fetchOrdersBySegment();
+  const totalOrders = segments.reduce((sum, item) => sum + item.count, 0);
 
-  const maxRevenue = Math.max(...revenue.map((item) => item.revenue), 1);
-  const topTick = Math.ceil(maxRevenue / 10_000_000) * 10_000_000;
-  const yAxisTicks = [
-    topTick,
-    Math.round(topTick * 0.75),
-    Math.round(topTick * 0.5),
-    Math.round(topTick * 0.25),
-    0,
-  ];
-  const chartHeight = 220;
+  const radius = 46;
+  const circumference = 2 * Math.PI * radius;
+
+  const labelMap: Record<CustomerSegment, string> = {
+    retail: labels.retail,
+    b2b: labels.b2b,
+    reseller: labels.reseller,
+  };
+
+  let cumulativeOffset = 0;
+  const slices = segments.map((item) => {
+    const ratio = totalOrders > 0 ? item.count / totalOrders : 0;
+    const dashLength = ratio * circumference;
+    const slice = {
+      ...item,
+      label: labelMap[item.segment],
+      percent: Math.round(ratio * 100),
+      dashLength,
+      dashOffset: -cumulativeOffset,
+      color: SEGMENT_COLORS[item.segment],
+    };
+    cumulativeOffset += dashLength;
+    return slice;
+  });
 
   return (
-    <section className="rounded-2xl border border-[#E7DFD5] bg-white p-6 lg:col-span-4">
-      <div className="mb-6">
-        <h2 className="text-lg font-semibold text-[#1C1410]">{labels.title}</h2>
-        <p className="mt-0.5 text-xs text-[#6B5B50]">{labels.subtitle}</p>
-      </div>
+    <article className="flex h-full flex-col justify-between gap-6 rounded-2xl border border-[#E7DFD5] bg-white p-6 lg:col-span-5">
+      <header className="flex flex-col gap-1">
+        <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[#1C1410]">
+          {labels.title}
+        </h2>
+        <p className="text-xs text-[#6B5B50]">
+          {totalOrders} {labels.subtitle}
+        </p>
+      </header>
 
-      <div className="flex gap-4">
-        <div
-          className="hidden flex-col justify-between pb-7 text-right text-[11px] font-medium text-[#8C7B70] tabular-nums sm:flex"
-          style={{ height: `${chartHeight + 28}px` }}
-        >
-          {yAxisTicks.map((tick) => (
-            <span key={tick}>{formatCurrency(tick, locale)}</span>
-          ))}
+      <div className="flex flex-col items-center justify-center gap-8 py-2 sm:flex-row">
+        {/* SVG Donut Ring */}
+        <div className="relative h-40 w-40 shrink-0">
+          <svg
+            viewBox="0 0 120 120"
+            className="h-full w-full -rotate-90"
+            role="img"
+            aria-label={labels.title}
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r={radius}
+              fill="none"
+              stroke="#F3EDE4"
+              strokeWidth="16"
+            />
+            {totalOrders > 0 &&
+              slices.map((slice) => (
+                <circle
+                  key={slice.segment}
+                  cx="60"
+                  cy="60"
+                  r={radius}
+                  fill="none"
+                  stroke={slice.color.stroke}
+                  strokeWidth="16"
+                  strokeDasharray={`${slice.dashLength.toFixed(2)} ${circumference.toFixed(2)}`}
+                  strokeDashoffset={slice.dashOffset.toFixed(2)}
+                />
+              ))}
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span className="font-[family-name:var(--font-display)] text-2xl font-bold text-[#1C1410] tabular-nums">
+              {totalOrders}
+            </span>
+            <span className="text-xs text-[#6B5B50]">{labels.ordersUnit}</span>
+          </div>
         </div>
 
-        <div className="grid flex-1 grid-cols-12 items-end gap-2">
-          {revenue.map((month) => {
-            const barHeight = Math.max(
-              Math.round((month.revenue / topTick) * chartHeight),
-              6,
-            );
-            return (
-              <div
-                key={month.month}
-                className="group flex flex-col items-center gap-2"
-              >
-                <div
-                  className="flex w-full items-end justify-center"
-                  style={{ height: `${chartHeight}px` }}
-                >
-                  <div
-                    title={`${month.month}: ${formatCurrency(month.revenue, locale)}`}
-                    className="w-full max-w-8 rounded-t-lg bg-[#C25E28]/85 transition-colors duration-150 group-hover:bg-[#C25E28]"
-                    style={{ height: `${barHeight}px` }}
-                  />
-                </div>
-                <span className="text-[11px] font-medium text-[#6B5B50]">
-                  {month.month}
-                </span>
+        {/* Legend */}
+        <ul className="flex w-full flex-col gap-3 sm:w-auto">
+          {slices.map((slice) => (
+            <li
+              key={slice.segment}
+              className="flex items-center justify-between gap-6"
+            >
+              <div className="flex items-center gap-2">
+                <span
+                  className={`h-3 w-3 shrink-0 rounded-full ${slice.color.dot}`}
+                />
+                <span className="text-sm text-[#1C1410]">{slice.label}</span>
               </div>
-            );
-          })}
-        </div>
+              <span className="text-xs font-semibold text-[#1C1410] tabular-nums">
+                {slice.percent}% ({slice.count})
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </article>
   );
 }
